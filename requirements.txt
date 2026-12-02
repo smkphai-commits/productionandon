@@ -1,0 +1,15 @@
+streamlit>=1.38
+pymysql>=1.1
+DBUtils>=3.1
+bcrypt>=4.1
+python-dotenv>=1.0
+pandas>=2.2
+plotly>=5.22
+streamlit-autorefresh>=1.0.1
+cryptography>=42.0
+
+reportlab>=4.0
+
+msal>=1.30.0
+requests>=2.31.0
+

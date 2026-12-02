@@ -1,0 +1,16 @@
+OUTLOOK PERSONAL ACCOUNT SETUP
+
+1. In Microsoft Entra app registrations, create an app that supports personal Microsoft accounts.
+2. Add a redirect URI:
+   http://localhost:8765
+   (platform: Web or Desktop as appropriate for the registration)
+3. Add delegated Microsoft Graph permission:
+   Mail.Send
+4. Copy the Application (client) ID.
+5. In the production system Admin > Mail Alerts, enter the Client ID and choose Outlook / Microsoft Graph.
+6. Click Connect Outlook. A Microsoft sign-in window will open.
+7. Sign in to the personal Outlook.com account and approve Mail.Send.
+8. The system stores the refresh token locally and can send future scheduled emails.
+9. Use Send Test Email to test delivery to the Lotus Notes company address.
+
+This uses delegated OAuth2 and Microsoft Graph /me/sendMail. No Outlook password is stored.

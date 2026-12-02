@@ -1,0 +1,32 @@
+PERSONAL OUTLOOK.COM - CONNECTING THE PRODUCTION SYSTEM
+
+1. On any PC, open Microsoft Entra admin center / App registrations.
+2. Create a new app registration.
+3. Supported account types: Accounts in any organizational directory AND personal Microsoft accounts
+   (or the equivalent option that includes personal Microsoft accounts).
+4. Create the app and copy its Application (client) ID.
+5. Enable Public client flows / Allow public client flows for the app.
+6. Add Microsoft Graph delegated permission: Mail.Send.
+7. Do NOT create or enter a client secret. Device Code Flow is a public-client flow.
+8. On the production system, open:
+   http://192.168.0.104:8506
+   (replace the IP if your server is different)
+9. Go to Admin -> Mail Alerts.
+10. Select: Outlook.com / Microsoft Graph.
+11. Paste the Application (client) ID.
+12. Click Connect Outlook.
+13. The page will display a Microsoft verification URL and a one-time code.
+14. Open that URL from ANY PC or phone with Internet access. It does not need to be the
+    production server and it does not need to be the same PC that opened Streamlit.
+15. Enter the displayed code and sign in with your personal Outlook.com / Hotmail / Live account.
+16. Approve Mail.Send.
+17. Return to the production system and click Finish Outlook connection.
+18. Confirm that the page shows the connected Outlook account.
+19. Enter your company/Lotus Notes recipient address.
+20. Click Send test email now.
+
+The production server receives the OAuth tokens directly after Microsoft authentication.
+No Outlook password is stored.
+
+If the system is opened from another PC, localhost is NOT used for the Microsoft callback.
+Device Code Flow is specifically used so the browser can be on another PC/phone.
